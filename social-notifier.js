@@ -63,22 +63,18 @@ class SocialNotifier extends HTMLElement {
 
         this.toastContainer.appendChild(toast);
 
-        // Animación de entrada
         requestAnimationFrame(() => {
             toast.classList.add('show');
         });
 
-        // Función para eliminar la notificación
         const removeToast = () => {
             toast.classList.remove('show');
             setTimeout(() => toast.remove(), 400);
         };
 
-        // Evento para el botón de cerrar ("X")
         const closeBtn = toast.querySelector('.close-btn');
         closeBtn.onclick = () => removeToast();
 
-        // Autodestrucción después de 4 segundos
         setTimeout(() => removeToast(), 4000);
     }
 
@@ -93,7 +89,6 @@ class SocialNotifier extends HTMLElement {
                 font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             }
 
-            /* Contenedor Fijo Inferior Derecho */
             .toast-container {
                 position: fixed;
                 bottom: 20px;
@@ -106,7 +101,6 @@ class SocialNotifier extends HTMLElement {
                 pointer-events: none;
             }
 
-            /* --- DISEÑO DE LA NOTIFICACIÓN --- */
             .toast {
                 width: 100%;
                 max-width: 320px;
@@ -160,7 +154,6 @@ class SocialNotifier extends HTMLElement {
             }
             .close-icon { width: 12px; height: 12px; }
 
-            /* Cuerpo (Avatar y Texto) */
             .toast-body { display: flex; align-items: center; }
 
             .avatar-wrapper {
@@ -194,7 +187,6 @@ class SocialNotifier extends HTMLElement {
                 border-radius: 50%;
             }
             
-            /* Colores de los iconos redondos chiquitos */
             .ig-bg { background-color: #E1306C; }
             .fb-bg { background-color: #1877F2; }
             .gm-bg { background-color: #EA4335; }
@@ -219,7 +211,6 @@ class SocialNotifier extends HTMLElement {
                 color: #3b82f6; /* text-blue-500 */
             }
 
-            /* --- ESTILOS DE LOS BOTONES DE PRUEBA --- */
             .buttons-container { display: flex; gap: 10px; }
             .main-btn {
                 padding: 10px 15px;
